@@ -92,6 +92,11 @@ a{color:inherit}
 .card .dm{font-family:var(--f-m);font-size:10.5px;color:var(--graphite);margin-top:2px}
 .card .pr{margin-top:8px;display:grid;gap:8px}
 .card .pr b{font-family:var(--f-h);font-size:22px;font-weight:600;color:var(--gold);white-space:nowrap}
+
+.card.retail-28{min-width:0}
+.card.retail-28 .b{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.card.retail-28 .pr b{white-space:normal}
+.card.retail-28 .pr b small:first-child{display:block;white-space:normal}
 .card .pr b small{font-size:11px;font-family:var(--f-b);font-weight:400;color:var(--graphite);margin-right:4px}
 .card .rt{font-family:var(--f-m);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);margin-top:-4px}
 .card .add{font-family:var(--f-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;padding:8px 10px;cursor:pointer;white-space:nowrap;justify-self:start}
@@ -373,7 +378,7 @@ a{color:inherit}
 
 <header class="top"><div class="top__in">
   <a class="brand" href="../"><img src="../img/css-знак.png" alt="CHINA SPORT SHOW"><b>China Sport<i>Show</i></b></a>
-  <span class="ttl">Каталог · цена в Москве с НДС</span>
+  <span class="ttl">Каталог · цены с НДС</span>
   <div class="search"><input id="q" type="search" placeholder="Поиск: дорожка, жим ногами, реформер, артикул…"><button type="button" class="cam" id="byPhoto" title="Загрузите фото тренажёра — покажем похожие" hidden>📷 По фото</button><input id="phFile" type="file" accept="image/*" hidden></div>
   <!--EN--><span class="lng" id="lng"><b>RU</b><i>/</i><a href="/en/catalog/" hreflang="en" lang="en">EN</a></span><script>(function(){var a=document.querySelector("#lng a");if(a)a.addEventListener("click",function(){try{localStorage.setItem("lang","en")}catch(e){}a.href=a.getAttribute("href").split(/[?#]/)[0]+location.search+location.hash;});})();</script><!--/EN--><a class="back" href="../">← Оборудование</a>
   <a class="works-link" href="/works/">Проекты</a>
@@ -477,7 +482,7 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
   $('fltBtn').addEventListener('click', function () { sideOn(true); });
   [$('sideBg'), $('sideX'), $('sideDone')].forEach(function (el) { el.addEventListener('click', function () { sideOn(false); }); });
 
-  fetch('data.json?v=202611200730', { cache: 'no-cache' })
+  fetch('data.json?v=20261128-price28', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (d) { D = d; init(); }, function () { $('cnt').textContent = 'Каталог не загрузился — обновите страницу'; });
 
@@ -766,12 +771,13 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
     var caption = ({"series": "Иллюстрация серии. Характеристики варианта указаны в карточке.", "safety-bars": "На иллюстрации показана совместимая скамья. Позиция включает только упоры."})[i.photo_note];
     return caption ? '<div class="note">' + экр(caption) + '</div>' : '';
   }
+  function retail28(i) { return i.retail && i.retail.status === 'стандарт' && i.retail.rate_date === '2026-11-28'; }
   function card(i) {
     var z = D.zavody.filter(function (z) { return z.code === i.z; })[0];
     var кадр = i.nophoto
       ? '<div class="pic no"><b>' + i.art + '</b><span>Фото уточняем у фабрики — пришлём по запросу</span></div>'
       : null;
-    return '<div class="card' + (z && z.seg === 'prem' ? ' prem' : '') + '" data-id="' + i.id + '">' + (кадр || '<div class="pic">' + (z && z.seg === 'prem' ? '<span class="pm">премиум</span>' : '') + (phRank && phRank[i.id] !== undefined ? '<span class="sim">' + Math.round(phRank[i.id] * 100) + ' %</span>' : '') + '<img loading="lazy" src="img/' + i.id + '.webp" alt="">' + (i.v ? '<span class="gm v">▶ ' + ГТ.видео + '</span>' : i.g ? '<span class="gm">' + (i.g + 1) + ' ' + ГТ.фото + '</span>' : '') + '</div>') + '<div class="b">' +
+    return '<div class="card' + (z && z.seg === 'prem' ? ' prem' : '') + (retail28(i) ? ' retail-28' : '') + '" data-id="' + i.id + '">' + (кадр || '<div class="pic">' + (z && z.seg === 'prem' ? '<span class="pm">премиум</span>' : '') + (phRank && phRank[i.id] !== undefined ? '<span class="sim">' + Math.round(phRank[i.id] * 100) + ' %</span>' : '') + '<img loading="lazy" src="img/' + i.id + '.webp" alt="">' + (i.v ? '<span class="gm v">▶ ' + ГТ.видео + '</span>' : i.g ? '<span class="gm">' + (i.g + 1) + ' ' + ГТ.фото + '</span>' : '') + '</div>') + '<div class="b">' +
       (i.cp ? '<div class="cpm">' + (((D.copies || []).filter(function (м) { return м.k === i.cp; })[0] || {}).n || '') + '</div>' : '') +
       '<div class="zc"><b>' + z.name + '</b> · ' + i.art + '</div><div class="nm">' + i.ru + '</div>' +
       (i.en && i.en !== i.ru ? '<div class="en">' + i.en + '</div>' : '') + shuaImageNote(i) +
@@ -1327,7 +1333,7 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
       (!i.price ? '<div class="big" style="font-size:1.6rem">Цена по запросу' + (shuaOffer(i) ? ' / ' + shuaUnit(i) : '') + '<small>' + (shuaOffer(i) ? 'С НДС 22 %, с доставкой до нашего склада во Владимире. Цену уточним под ваш заказ.' : 'посчитаем в Москве с НДС под ваш объём и ваш контейнер — по каталогу фабрики') + '</small></div>' +
         '<button class="btn" data-ask="' + i.id + '">Запросить цену</button> ' + (unlocked ? '<button class="btn gh" data-add="' + i.id + '">' + (sel[i.id] ? '✓ В подборке' : '+ В подборку') + '</button>' : '') :
       unlocked ? (shuaOffer(i) ? '<div class="mono">Расчётная цена</div><div class="big">' + fmt(i.price) + ' ₽ / ' + shuaUnit(i) + '<small>С НДС 22 %, с доставкой до нашего склада во Владимире. Расчёт от ' + i.retail.calculated_on.split('-').reverse().join('.') + '. Цена уточняется при заказе.</small></div>' : i.retail ? ((i.retail && i.retail.status === "ориентировочная") ? "<div class=\"mono\">Ориентировочная цена</div>" : "") + '<div class="big">' + fmt(i.price) + ' ₽ / шт.<small>С НДС 22 %, с доставкой до нашего склада во Владимире · по курсу ЦБ на ' + i.retail.rate_date.split('-').reverse().join('.') + ((i.retail && i.retail.status === "ориентировочная") ? "." + " Расчёт от " + i.retail.calculated_on.split('-').reverse().join('.') + "." + " Точную цену уточним в КП." + (i.retail.packing === 'предварительная' ? " Объём упаковки рассчитан предварительно." : " Вес нетто уточняется.") : '') + '</small></div>' : '<div class="big">' + fmt(i.price) + ' ₽' + (i.unit ? ' / ' + i.unit : '') + '<small>в Москве, с НДС 22 %, без брокера и сборки · по курсу ЦБ на ' + D.rate.date.split('-').reverse().join('.') + ': USD ' + String(D.rate.usd).replace('.', ',') + ', CNY ' + String(D.rate.cny).replace('.', ',') + ' (с запасом)</small></div>' +
-      (shuaOffer(i) ? '' : '<div class="brk"><span>Цена фабрики, EXW</span><b>' + (i.brk.exw ? знак(i.brk.exw, i.brk.cur) + '<i style="color:var(--graphite);font-weight:400;font-style:normal"> · ' + fmt(i.brk.inv) + ' ₽</i>' : fmt(i.brk.inv) + ' ₽') + '</b><span>В нашей цене</span><b>доставка до Москвы</b><span></span><b>таможенное оформление</b><span></span><b>НДС 22 %</b><span>Считаем отдельно</span><b>брокер, сборка, доставка по адресу</b></div>' +
+      (shuaOffer(i) || retail28(i) ? '' : '<div class="brk"><span>Цена фабрики, EXW</span><b>' + (i.brk.exw ? знак(i.brk.exw, i.brk.cur) + '<i style="color:var(--graphite);font-weight:400;font-style:normal"> · ' + fmt(i.brk.inv) + ' ₽</i>' : fmt(i.brk.inv) + ' ₽') + '</b><span>В нашей цене</span><b>доставка до Москвы</b><span></span><b>таможенное оформление</b><span></span><b>НДС 22 %</b><span>Считаем отдельно</span><b>брокер, сборка, доставка по адресу</b></div>' +
       '<div style="font-size:12px;color:var(--graphite);margin-top:6px">Цену фабрики показываем открыто. Разбивку по позициям — логистика, таможня, наша работа — даём листом в коммерческом предложении: там она считается на ваш объём и ваш контейнер.</div>')) +
       '<button class="btn" data-add="' + i.id + '">' + (sel[i.id] ? '✓ В подборке' : '+ В подборку') + '</button>' :
       '<div class="big" style="filter:blur(6px)">000 000 ₽</div><button class="btn" id="mUnlock">Открыть цены</button>') +

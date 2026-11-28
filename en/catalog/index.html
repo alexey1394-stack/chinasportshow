@@ -92,6 +92,11 @@ a{color:inherit}
 .card .dm{font-family:var(--f-m);font-size:10.5px;color:var(--graphite);margin-top:2px}
 .card .pr{margin-top:8px;display:grid;gap:8px}
 .card .pr b{font-family:var(--f-h);font-size:22px;font-weight:600;color:var(--gold);white-space:nowrap}
+
+.card.retail-28{min-width:0}
+.card.retail-28 .b{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.card.retail-28 .pr b{white-space:normal}
+.card.retail-28 .pr b small:first-child{display:block;white-space:normal}
 .card .pr b small{font-size:11px;font-family:var(--f-b);font-weight:400;color:var(--graphite);margin-right:4px}
 .card .rt{font-family:var(--f-m);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);margin-top:-4px}
 .card .add{font-family:var(--f-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;padding:8px 10px;cursor:pointer;white-space:nowrap;justify-self:start}
@@ -373,7 +378,7 @@ a{color:inherit}
 
 <header class="top"><div class="top__in">
   <a class="brand" href="../"><img src="../../img/css-знак.png" alt="CHINA SPORT SHOW"><b>China Sport<i>Show</i></b></a>
-  <span class="ttl">Catalogue · price in Moscow incl. VAT</span>
+  <span class="ttl">Catalogue · prices incl. VAT</span>
   <div class="search"><input id="q" type="search" placeholder="Search: treadmill, leg press, reformer, article no.…"><button type="button" class="cam" id="byPhoto" title="Upload a photo of a machine — we'll show similar ones" hidden>📷 By photo</button><input id="phFile" type="file" accept="image/*" hidden></div>
   <!--EN--><span class="lng" id="lng"><a href="/catalog/" hreflang="ru" lang="ru">RU</a><i>/</i><b>EN</b></span><script>(function(){try{localStorage.setItem("lang","en")}catch(e){}var a=document.querySelector("#lng a");if(a)a.addEventListener("click",function(){try{localStorage.setItem("lang","ru")}catch(e){}a.href=a.getAttribute("href").split(/[?#]/)[0]+location.search+location.hash;});})();</script><!--/EN--><a class="back" href="../">← Home</a>
   <a class="works-link" href="/works/">Projects</a>
@@ -477,7 +482,7 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
   $('fltBtn').addEventListener('click', function () { sideOn(true); });
   [$('sideBg'), $('sideX'), $('sideDone')].forEach(function (el) { el.addEventListener('click', function () { sideOn(false); }); });
 
-  fetch('../../catalog/data.json?v=202611200730', { cache: 'no-cache' })
+  fetch('../../catalog/data.json?v=20261128-price28', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (d) { D = enD(d); init(); }, function () { $('cnt').textContent = 'The catalog did not load — please refresh the page'; });
 
@@ -766,12 +771,13 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
     var caption = ({"series": "Series illustration. The variant is specified in the product details.", "safety-bars": "A compatible bench is shown. This item includes safety bars only."})[i.photo_note];
     return caption ? '<div class="note">' + экр(caption) + '</div>' : '';
   }
+  function retail28(i) { return i.retail && i.retail.status === 'стандарт' && i.retail.rate_date === '2026-11-28'; }
   function card(i) {
     var z = D.zavody.filter(function (z) { return z.code === i.z; })[0];
     var кадр = i.nophoto
       ? '<div class="pic no"><b>' + i.art + '</b><span>We\'re confirming the photo with the factory — we\'ll send it on request</span></div>'
       : null;
-    return '<div class="card' + (z && z.seg === 'prem' ? ' prem' : '') + '" data-id="' + i.id + '">' + (кадр || '<div class="pic">' + (z && z.seg === 'prem' ? '<span class="pm">premium</span>' : '') + (phRank && phRank[i.id] !== undefined ? '<span class="sim">' + Math.round(phRank[i.id] * 100) + ' %</span>' : '') + '<img loading="lazy" src="../../catalog/img/' + i.id + '.webp" alt="">' + (i.v ? '<span class="gm v">▶ ' + ГТ.видео + '</span>' : i.g ? '<span class="gm">' + (i.g + 1) + ' ' + ГТ.фото + '</span>' : '') + '</div>') + '<div class="b">' +
+    return '<div class="card' + (z && z.seg === 'prem' ? ' prem' : '') + (retail28(i) ? ' retail-28' : '') + '" data-id="' + i.id + '">' + (кадр || '<div class="pic">' + (z && z.seg === 'prem' ? '<span class="pm">premium</span>' : '') + (phRank && phRank[i.id] !== undefined ? '<span class="sim">' + Math.round(phRank[i.id] * 100) + ' %</span>' : '') + '<img loading="lazy" src="../../catalog/img/' + i.id + '.webp" alt="">' + (i.v ? '<span class="gm v">▶ ' + ГТ.видео + '</span>' : i.g ? '<span class="gm">' + (i.g + 1) + ' ' + ГТ.фото + '</span>' : '') + '</div>') + '<div class="b">' +
       (i.cp ? '<div class="cpm">' + (((D.copies || []).filter(function (м) { return м.k === i.cp; })[0] || {}).n || '') + '</div>' : '') +
       '<div class="zc"><b>' + z.name + '</b> · ' + i.art + '</div><div class="nm">' + i.ru + '</div>' +
       (i.en && i.en !== i.ru ? '<div class="en">' + i.en + '</div>' : '') + shuaImageNote(i) +
@@ -1327,7 +1333,7 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
       (!i.price ? '<div class="big" style="font-size:1.6rem">Price on request' + (shuaOffer(i) ? ' / ' + shuaUnit(i) : '') + '<small>' + (shuaOffer(i) ? 'Incl. 22% VAT, delivered to our warehouse in Vladimir. We will confirm the price for your order.' : 'we\'ll calculate the price delivered to Moscow incl. VAT for your volume and your container — from the factory catalogue') + '</small></div>' +
         '<button class="btn" data-ask="' + i.id + '">Request a price</button> ' + (unlocked ? '<button class="btn gh" data-add="' + i.id + '">' + (sel[i.id] ? '✓ In quote list' : '+ Add to quote') + '</button>' : '') :
       unlocked ? (shuaOffer(i) ? '<div class="mono">Estimated price</div><div class="big">' + fmt(i.price) + ' ₽ / ' + shuaUnit(i) + '<small>Incl. 22% VAT, delivered to our warehouse in Vladimir. Calculated on ' + i.retail.calculated_on.split('-').reverse().join('.') + '. Price confirmed when ordering.</small></div>' : i.retail ? ((i.retail && i.retail.status === "ориентировочная") ? "<div class=\"mono\">Estimated price</div>" : "") + '<div class="big">' + fmt(i.price) + ' ₽ / pc<small>Incl. 22% VAT, delivered to our warehouse in Vladimir. Central Bank rate dated ' + i.retail.rate_date.split('-').reverse().join('.') + ((i.retail && i.retail.status === "ориентировочная") ? "." + " Prepared on " + i.retail.calculated_on.split('-').reverse().join('.') + "." + " Confirm the final price in the quotation." + (i.retail.packing === 'предварительная' ? " Packaging volume is estimated." : " Net weight is pending confirmation.") : '') + '</small></div>' : '<div class="big">' + fmt(i.price) + ' ₽' + (i.unit ? ' / ' + i.unit : '') + '<small>in Moscow, incl. 22 % VAT, excl. broker and assembly · at the Central Bank rate on ' + D.rate.date.split('-').reverse().join('.') + ': USD ' + String(D.rate.usd).replace('.', ',') + ', CNY ' + String(D.rate.cny).replace('.', ',') + ' (with a buffer)</small></div>' +
-      (shuaOffer(i) ? '' : '<div class="brk"><span>Factory price, EXW</span><b>' + (i.brk.exw ? знак(i.brk.exw, i.brk.cur) + '<i style="color:var(--graphite);font-weight:400;font-style:normal"> · ' + fmt(i.brk.inv) + ' ₽</i>' : fmt(i.brk.inv) + ' ₽') + '</b><span>Included in our price</span><b>delivery to Moscow</b><span></span><b>customs clearance</b><span></span><b>VAT 22 %</b><span>Calculated separately</span><b>customs broker, assembly, delivery to your address</b></div>' +
+      (shuaOffer(i) || retail28(i) ? '' : '<div class="brk"><span>Factory price, EXW</span><b>' + (i.brk.exw ? знак(i.brk.exw, i.brk.cur) + '<i style="color:var(--graphite);font-weight:400;font-style:normal"> · ' + fmt(i.brk.inv) + ' ₽</i>' : fmt(i.brk.inv) + ' ₽') + '</b><span>Included in our price</span><b>delivery to Moscow</b><span></span><b>customs clearance</b><span></span><b>VAT 22 %</b><span>Calculated separately</span><b>customs broker, assembly, delivery to your address</b></div>' +
       '<div style="font-size:12px;color:var(--graphite);margin-top:6px">We show the factory price openly. The per-item breakdown — logistics, customs, our work — comes as a sheet in the commercial quotation: it is calculated for your volume and your container.</div>')) +
       '<button class="btn" data-add="' + i.id + '">' + (sel[i.id] ? '✓ In quote list' : '+ Add to quote') + '</button>' :
       '<div class="big" style="filter:blur(6px)">000 000 ₽</div><button class="btn" id="mUnlock">Unlock prices</button>') +
