@@ -173,25 +173,51 @@
  .project-cost table{font-size:12px}
  .project-cost th:first-child{width:39%}
 }
-.project-map{margin:22px 0 28px}
-.project-map__stage{position:relative;background:#151c20;border-radius:16px;aspect-ratio:1280/702;min-height:190px;color:#fff}
-.project-map__stage img{width:100%;height:100%;position:absolute;inset:0;border-radius:inherit}
-.project-map__caption{display:block;font-size:12px;color:var(--graphite);margin:6px 0 12px}
-.project-map__pin{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);width:44px;height:44px;text-decoration:none;color:#fff}
-.project-map__pin::after{content:"";height:12px;width:12px;border:2px solid #ffdf98;border-radius:50%;background:#ffe0a0;box-shadow:0 0 9px #efb542,0 0 22px #e3ab47}
-.project-map__pin:hover::after,.project-map__pin[aria-expanded=true]::after{background:#fff8df;box-shadow:0 0 12px #ffd778,0 0 26px #e3ab47}
-.project-map__pin:focus-visible{outline:2px solid #ffdf98;outline-offset:-4px;border-radius:100%}
-.project-map__pin span{pointer-events:none;position:absolute;top:40px;left:50%;transform:translateX(-50%);background:#151c20;color:#fff;white-space:nowrap;padding:2px 5px;border-radius:4px;font-size:clamp(10px,1.4vw,14px)}
-.project-map__pin[data-area=vladimir] span{top:auto;bottom:39px}
-.project-map__choice{border:1px solid var(--rule);border-radius:12px;padding:12px 15px;background:var(--paper-2);margin-top:10px}
-.project-map__choice[hidden]{display:none}
-.project-map__choice h2{font-size:19px;margin:0 0 5px}
-.project-map__choice ul{padding-left:19px;margin:0}
-.project-map__choice li{margin:5px 0}
+.project-map{margin:26px 0 34px}
+.project-map__toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.project-map__toolbar h2{margin:0;font-size:clamp(20px,2.7vw,32px);line-height:1.12}
+.project-map__views{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--rule);border-radius:8px}
+.project-map [hidden]{display:none!important}
+.project-map__view{min-height:38px;padding:0 11px;border:0;border-radius:5px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.project-map__view[aria-pressed=true]{background:#273940;color:#fff}
+.project-map__jump{color:var(--ink);font-size:13px;text-underline-offset:3px}
+.project-map__stage{position:relative;overflow:hidden;isolation:isolate;background:#1b252b;border:1px solid #273940;border-radius:10px;aspect-ratio:1440/660;color:#fff}
+.project-map__stage[data-view=west]{aspect-ratio:1440/690}
+.project-map__image{display:block;width:100%;height:100%;position:absolute;inset:0}
+.project-map__geo{position:absolute;color:#bdcfd1;font-size:clamp(9px,1.1vw,14px);font-weight:600;letter-spacing:.015em;line-height:1.2;white-space:nowrap}
+.project-map__geo--west{transform:translate(0,-145%)}
+.project-map__geo--east{transform:translate(-12%,-14%)}
+.project-map__pin{position:absolute;display:grid;place-items:center;z-index:2;width:36px;height:36px;transform:translate(-50%,-50%);text-decoration:none;color:#fff;touch-action:manipulation}
+.project-map__pin:focus-visible,.project-map__view:focus-visible,.project-map__jump:focus-visible{outline:2px solid #d5a855;outline-offset:3px}
+.project-map__pin:focus-visible,.project-map__pin:hover,.project-map__pin[aria-expanded=true]{z-index:3}
+.project-map__pin::before{content:"";position:absolute;width:14px;height:14px;border:2px solid #fff0c7;border-radius:50%;background:#e4aa53;box-shadow:0 0 0 4px #e4aa5338,0 0 14px #f0b5678a}
+.project-map__pin[data-zoom]::before,.project-map__pin[data-panel]::before{width:24px;height:24px;background:#efd29a;color:#152229}
+.project-map__pin:hover::before,.project-map__pin[aria-expanded=true]::before{background:#fff1d0}
+.project-map__pin strong{position:relative;color:#17242b;font-size:12px}
+.project-map__label{position:absolute;padding:5px 7px;border:1px solid #697c81;border-radius:4px;background:#1b252b;color:#f5f6f4;white-space:nowrap;font-size:clamp(11px,1.22vw,15px);font-weight:650;line-height:1.14}
+.project-map__pin[data-area=overview-west] .project-map__label{bottom:33px;left:18px}
+.project-map__pin[data-area=surgut] .project-map__label{bottom:9px;left:33px}
+.project-map__pin[data-area=mesyagutovo] .project-map__label{top:33px;right:15px}
+.project-map__stage[data-view=west] .project-map__label{top:33px;left:18px}
+.project-map__stage[data-view=west] [data-area=alexandrov] .project-map__label{top:auto;bottom:33px;left:50%;transform:translateX(-50%)}
+.project-map__stage[data-view=west] [data-area=vladimir] .project-map__label{left:auto;right:18px}
+.project-map__choice{margin-top:12px;padding:15px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--paper-2)}
+.project-map__choice h3{margin:0 0 8px;font-size:18px}
+.project-map__choice ul{padding-left:20px;margin:0}
+.project-map__choice li+li{margin-top:7px}
+.project-map__choice li a{color:var(--ink);text-underline-offset:3px}
 .project-map__choice li span,.project-card__value{display:block;color:var(--graphite);font-size:13px}
 .project-card__value b{color:var(--ink);font-size:16px}
 @media(max-width:580px){
- .project-map__pin[data-area=vladimir]{margin-left:20px;margin-top:-13px}
- .project-map__pin[data-area=vladimir]::before{content:"";width:24px;height:1px;background:#e6ca80;position:absolute;right:21px;top:25px;transform:rotate(-30deg);transform-origin:right}
- .project-map__pin[data-area=mesyagutovo] span{left:auto;right:-6px;transform:none}
+ .project-map__toolbar{column-gap:7px;margin-bottom:9px}
+ .project-map__view{padding-inline:8px;font-size:12px;min-height:36px}
+ .project-map__stage{border-radius:7px}
+ .project-map__pin[data-area=overview-west] .project-map__label{bottom:31px;left:9px}
+ .project-map__pin[data-area=mesyagutovo] .project-map__label{right:auto;left:-14px;top:32px}
+ .project-map__pin[data-area=surgut] .project-map__label{left:31px}
+ .project-map__geo--west{transform:translate(-50%,-240%)}
+ .project-map__geo--east{transform:translate(-45%,30%)}
+}
+@media(max-width:355px){
+ .project-map__stage[data-view=west] [data-area=moscow] .project-map__label{left:50%;transform:translateX(-50%)}
 }

@@ -8,40 +8,95 @@
 <nav class="nav css-project-nav" aria-label="Разделы сайта"><a href="/catalog/">Каталог</a>
 <a href="/works/">Проекты</a><a href="/blog/">Блог</a>
 <a href="/kak-kupit/">Как купить</a></nav>
-</div></header><main class="wrap css-project-page"><div class="crumbs"><a href="/">Главная</a> › Проекты</div><h1>Проекты</h1><p class="lead">Поставленное оборудование, состав партий и приёмка по клубам.</p><section class="project-map" aria-label="Проекты на карте России"><div class="project-map__stage"><img src="/works/russia-projects.png" width="1280" height="702" alt=""><a class="project-map__pin" data-area="moscow" style="left:23.61%;top:41.95%" href="#project-worldclass-skolkovo" data-panel="area-moscow" aria-label="Москва и окрестности: 4 проекта" title="Москва и окрестности: 4 проекта"><span>Москва и окрестности</span></a><a class="project-map__pin" data-area="vladimir" style="left:31.68%;top:40.32%" href="#project-boston-vladimir" data-panel="area-vladimir" aria-label="Владимир: 3 проекта" title="Владимир: 3 проекта"><span>Владимир</span></a><a class="project-map__pin" data-area="surgut" style="left:80.88%;top:12.06%" href="/works/stepper-surgut/" aria-label="Сургут: Степпер для зала, стоимость не опубликована" title="Сургут: Степпер для зала, стоимость не опубликована"><span>Сургут</span></a><a class="project-map__pin" data-area="mesyagutovo" style="left:81.25%;top:43.05%" href="/works/mesyagutovo/" aria-label="Месягутово: 2 481 630,00 ₽ · Предварительный итог поставки по спецификации" title="Месягутово: 2 481 630,00 ₽ · Предварительный итог поставки по спецификации"><span>Месягутово</span></a></div><small class="project-map__caption">Западная часть России. Контур карты — <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</small><div class="project-map__choice" id="area-moscow" hidden><h2>Москва и окрестности</h2><ul><li><a href="/works/worldclass-skolkovo/">World Class Сколково</a><span class="project-card__value"><b>1 451 952,69 ₽</b> · Итог всей спецификации, с НДС 22%</span></li><li><a href="/works/gym-space-krasnogorsk/">Gym Space Красногорск</a><span class="project-card__value"><b>1 426 971,79 ₽</b> · Предварительный итог всей спецификации, с НДС 22%</span></li><li><a href="/works/stepper-alexandrov/">Поставка степпера в Александров</a><span class="project-card__value">Стоимость не опубликована</span></li><li><a href="/works/equipment-moscow/">Оборудование для зала в Москве</a><span class="project-card__value">Стоимость не опубликована</span></li></ul></div><div class="project-map__choice" id="area-vladimir" hidden><h2>Владимир</h2><ul><li><a href="/works/boston-vladimir/">Бостон‑1</a><span class="project-card__value">Стоимость не опубликована</span></li><li><a href="/works/xfit-vladimir/">XFIT Владимир</a><span class="project-card__value">Стоимость не опубликована</span></li><li><a href="/works/rosich-vladimir/">Клуб «Росич»</a><span class="project-card__value">Стоимость не опубликована</span></li></ul></div></section><script>
+</div></header><main class="wrap css-project-page"><div class="crumbs"><a href="/">Главная</a> › Проекты</div><h1>Проекты</h1><p class="lead">Поставленное оборудование, состав партий и приёмка по клубам.</p><section class="project-map" aria-labelledby="project-map-title">
+<div class="project-map__toolbar"><h2 id="project-map-title">Карта поставок</h2>
+<div class="project-map__views" role="group" aria-label="Масштаб карты" hidden>
+<button class="project-map__view" type="button" value="country" aria-pressed="true">Вся Россия</button>
+<button class="project-map__view" type="button" value="west" aria-pressed="false">Приблизить запад</button></div>
+<a class="project-map__jump" href="#project-list">Все проекты</a>
+</div>
+<div class="project-map__stage" data-view="country">
+<img class="project-map__image" src="/works/russia-projects.png" width="1440" height="660" alt="Россия целиком, от Калининграда до Дальнего Востока">
+<span class="project-map__geo project-map__geo--west" aria-hidden="true" style="left:19.259%;top:27.349%">Калининград</span><span class="project-map__geo project-map__geo--east" aria-hidden="true" style="left:78.069%;top:5.209%">Дальний Восток</span>
+<a class="project-map__pin" data-area="overview-west" style="left:25.205%;top:46.217%" href="#project-list" data-zoom="west" aria-label="Приблизить Москву и Владимир, 7 проектов" title="Приблизить Москву и Владимир, 7 проектов"><strong aria-hidden="true">7</strong><span class="project-map__label">Москва и Владимир</span></a> <a class="project-map__pin" data-area="surgut" style="left:41.997%;top:61.374%" href="/works/stepper-surgut/" aria-label="Сургут, степпер для зала, стоимость не опубликована" title="Сургут, степпер для зала, стоимость не опубликована"><span class="project-map__label">Сургут</span></a> <a class="project-map__pin" data-area="mesyagutovo" style="left:32.369%;top:63.99%" href="/works/mesyagutovo/" aria-label="Месягутово, 2 481 630,00 ₽, предварительный итог поставки по спецификации" title="Месягутово, 2 481 630,00 ₽, предварительный итог поставки по спецификации"><span class="project-map__label">Месягутово</span></a>
+</div>
+<div class="project-map__stage" data-view="west" hidden>
+<img class="project-map__image" src="/works/russia-projects-west.png" width="1440" height="690" alt="Крупный план Москвы, Александрова и Владимира">
+<a class="project-map__pin" data-area="moscow" style="left:21.0%;top:64.05%" href="#project-worldclass-skolkovo" data-panel="area-moscow" aria-label="Москва и область, 3 проекта" title="Москва и область, 3 проекта"><strong aria-hidden="true">3</strong><span class="project-map__label">Москва и область</span></a> <a class="project-map__pin" data-area="alexandrov" style="left:43.2%;top:37.603%" href="/works/stepper-alexandrov/"><span class="project-map__label">Александров</span></a> <a class="project-map__pin" data-area="vladimir" style="left:76.8%;top:48.347%" href="#project-boston-vladimir" data-panel="area-vladimir" aria-label="Владимир, 3 проекта" title="Владимир, 3 проекта"><strong aria-hidden="true">3</strong><span class="project-map__label">Владимир</span></a>
+</div>
+<div class="project-map__choice" id="area-moscow" hidden><h3>Москва и область</h3><ul><li><a href="/works/worldclass-skolkovo/">World Class Сколково</a><span class="project-card__value"><b>1 451 952,69 ₽</b> · Итог всей спецификации, с НДС 22%</span></li><li><a href="/works/gym-space-krasnogorsk/">Gym Space Красногорск</a><span class="project-card__value"><b>1 426 971,79 ₽</b> · Предварительный итог всей спецификации, с НДС 22%</span></li><li><a href="/works/equipment-moscow/">Оборудование для зала в Москве</a><span class="project-card__value">Стоимость не опубликована</span></li></ul></div><div class="project-map__choice" id="area-vladimir" hidden><h3>Владимир</h3><ul><li><a href="/works/boston-vladimir/">Бостон‑1</a><span class="project-card__value">Стоимость не опубликована</span></li><li><a href="/works/xfit-vladimir/">XFIT Владимир</a><span class="project-card__value">Стоимость не опубликована</span></li><li><a href="/works/rosich-vladimir/">Клуб «Росич»</a><span class="project-card__value">Стоимость не опубликована</span></li></ul></div>
+</section>
+<script>
 (function () {
   var map = document.querySelector('.project-map');
-  var pins = Array.from(map.querySelectorAll('[data-panel]'));
-  function close() {
-    pins.forEach(function (pin) {
-      document.getElementById(pin.dataset.panel).hidden = true;
-      pin.setAttribute('aria-expanded', 'false');
-    });
+  var controls = map.querySelector('.project-map__views');
+  var viewButtons = Array.from(controls.querySelectorAll('button'));
+  var stages = Array.from(map.querySelectorAll('[data-view]'));
+  var groups = Array.from(map.querySelectorAll('[data-panel]'));
+  var openGroup = null;
+
+  function closeGroup(restoreFocus) {
+    if (!openGroup) return;
+    document.getElementById(openGroup.dataset.panel).hidden = true;
+    openGroup.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) openGroup.focus({preventScroll: true});
+    openGroup = null;
   }
-  pins.forEach(function (pin) {
+
+  function selectView(view, focusPin) {
+    closeGroup(false);
+    stages.forEach(function (stage) { stage.hidden = stage.dataset.view !== view; });
+    viewButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.value === view));
+    });
+    if (focusPin) {
+      stages.find(function (stage) { return stage.dataset.view === view; })
+        .querySelector('.project-map__pin').focus({preventScroll: true});
+    }
+  }
+
+  function secondaryClick(event) {
+    return event.metaKey || event.ctrlKey || event.altKey || event.shiftKey;
+  }
+
+  viewButtons.forEach(function (button) {
+    button.addEventListener('click', function () { selectView(button.value, false); });
+  });
+
+  map.querySelector('[data-zoom]').addEventListener('click', function (event) {
+    if (secondaryClick(event)) return;
+    event.preventDefault();
+    selectView(event.currentTarget.dataset.zoom, true);
+  });
+
+  groups.forEach(function (pin) {
     pin.setAttribute('aria-expanded', 'false');
     pin.setAttribute('aria-controls', pin.dataset.panel);
     pin.addEventListener('click', function (event) {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (secondaryClick(event)) return;
       event.preventDefault();
+      var wasOpen = openGroup === pin;
+      closeGroup(false);
+      if (wasOpen) return;
       var panel = document.getElementById(pin.dataset.panel);
-      var open = panel.hidden;
-      close();
-      if (!open) return;
       panel.hidden = false;
       pin.setAttribute('aria-expanded', 'true');
-      panel.querySelector('a').focus({preventScroll:true});
-      panel.scrollIntoView({block:'nearest'});
+      openGroup = pin;
+      panel.querySelector('a').focus({preventScroll: true});
+      panel.scrollIntoView({block: 'nearest'});
     });
   });
+
   map.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
-    var open = pins.find(function (pin) { return pin.getAttribute('aria-expanded') === 'true'; });
-    if (open) {
-      close();
-      open.focus();
+    if (openGroup) closeGroup(true);
+    else if (stages[0].hidden) {
+      selectView('country', false);
+      stages[0].querySelector('[data-zoom]').focus({preventScroll: true});
     }
   });
+
+  controls.hidden = false;
 })();
 </script><div class="css-projects" id="project-list"><article class="css-project-card" id="project-boston-vladimir">
   <p class="mono">Владимир</p>
