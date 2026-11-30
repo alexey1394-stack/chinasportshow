@@ -10,29 +10,29 @@
 Статические страницы для чтения: категории https://chinasportshow.ru/catalog/c/, фабрики https://chinasportshow.ru/catalog/f/, карточка позиции https://chinasportshow.ru/catalog/i/<id>/.
 
 ### Категории
-- [Покрытие и маты](https://chinasportshow.ru/catalog/c/floor/) — 60 поз., от 1 080 ₽
-- [Аксессуары и детали](https://chinasportshow.ru/catalog/c/access/) — 56 поз., от 220 ₽
-- [Беговые дорожки](https://chinasportshow.ru/catalog/c/tread/) — 150 поз., от 44 000 ₽
-- [Эллипсы](https://chinasportshow.ru/catalog/c/ellip/) — 43 поз., от 79 600 ₽
-- [Гребные, лыжные, аэробайки](https://chinasportshow.ru/catalog/c/rowski/) — 45 поз., от 20 100 ₽
-- [Тяги](https://chinasportshow.ru/catalog/c/row/) — 480 поз., от 7 400 ₽
-- [Велотренажёры](https://chinasportshow.ru/catalog/c/bike/) — 90 поз., от 22 900 ₽
-- [Лестницы и степперы](https://chinasportshow.ru/catalog/c/stair/) — 61 поз., от 90 300 ₽
+- [Покрытие и маты](https://chinasportshow.ru/catalog/c/floor/) — 62 поз., от 1 080 ₽
+- [Аксессуары и детали](https://chinasportshow.ru/catalog/c/access/) — 59 поз., от 220 ₽
+- [Беговые дорожки](https://chinasportshow.ru/catalog/c/tread/) — 159 поз., от 44 000 ₽
+- [Эллипсы](https://chinasportshow.ru/catalog/c/ellip/) — 47 поз., от 79 600 ₽
+- [Гребные, лыжные, аэробайки](https://chinasportshow.ru/catalog/c/rowski/) — 46 поз., от 28 500 ₽
+- [Тяги](https://chinasportshow.ru/catalog/c/row/) — 497 поз., от 7 400 ₽
+- [Велотренажёры](https://chinasportshow.ru/catalog/c/bike/) — 98 поз., от 22 900 ₽
+- [Лестницы и степперы](https://chinasportshow.ru/catalog/c/stair/) — 64 поз., от 90 300 ₽
 - [Реформеры и станции](https://chinasportshow.ru/catalog/c/pilates/) — 62 поз., от 14 100 ₽
-- [Турники и брусья](https://chinasportshow.ru/catalog/c/dipchin/) — 104 поз., от 10 000 ₽
-- [Ноги](https://chinasportshow.ru/catalog/c/legs/) — 853 поз., от 7 600 ₽
-- [Ягодичные](https://chinasportshow.ru/catalog/c/glute/) — 201 поз., от 39 500 ₽
-- [Руки и плечи](https://chinasportshow.ru/catalog/c/arms/) — 293 поз., от 250 ₽
-- [Жимы](https://chinasportshow.ru/catalog/c/press/) — 608 поз., от 17 800 ₽
-- [Тяги](https://chinasportshow.ru/catalog/c/row/) — 480 поз., от 7 400 ₽
-- [Пресс и спина](https://chinasportshow.ru/catalog/c/core/) — 279 поз., от 9 200 ₽
-- [Скамьи](https://chinasportshow.ru/catalog/c/bench/) — 214 поз., от 8 300 ₽
-- [Мультистанции и кроссоверы](https://chinasportshow.ru/catalog/c/multi/) — 330 поз., от 2 290 ₽
-- [Гантели, грифы и стойки](https://chinasportshow.ru/catalog/c/dumb/) — 174 поз., от 220 ₽
-- [Диски и стеллажи](https://chinasportshow.ru/catalog/c/plate/) — 43 поз., от 190 ₽
-- [Рамы, стойки, помосты](https://chinasportshow.ru/catalog/c/rack/) — 110 поз., от 4 710 ₽
-- [Функциональный тренинг](https://chinasportshow.ru/catalog/c/func/) — 37 поз., от 790 ₽
-- [Прочее](https://chinasportshow.ru/catalog/c/other/) — 508 поз., от 1 380 ₽
+- [Турники и брусья](https://chinasportshow.ru/catalog/c/dipchin/) — 106 поз., от 10 000 ₽
+- [Ноги](https://chinasportshow.ru/catalog/c/legs/) — 884 поз., от 7 600 ₽
+- [Ягодичные](https://chinasportshow.ru/catalog/c/glute/) — 209 поз., от 39 500 ₽
+- [Руки и плечи](https://chinasportshow.ru/catalog/c/arms/) — 307 поз., от 250 ₽
+- [Жимы](https://chinasportshow.ru/catalog/c/press/) — 629 поз., от 17 800 ₽
+- [Тяги](https://chinasportshow.ru/catalog/c/row/) — 497 поз., от 7 400 ₽
+- [Пресс и спина](https://chinasportshow.ru/catalog/c/core/) — 290 поз., от 902 ₽
+- [Скамьи](https://chinasportshow.ru/catalog/c/bench/) — 221 поз., от 8 300 ₽
+- [Мультистанции и кроссоверы](https://chinasportshow.ru/catalog/c/multi/) — 344 поз., от 2 290 ₽
+- [Гантели, грифы и стойки](https://chinasportshow.ru/catalog/c/dumb/) — 199 поз., от 220 ₽
+- [Диски и стеллажи](https://chinasportshow.ru/catalog/c/plate/) — 51 поз., от 190 ₽
+- [Рамы, стойки, помосты](https://chinasportshow.ru/catalog/c/rack/) — 117 поз., от 4 710 ₽
+- [Функциональный тренинг](https://chinasportshow.ru/catalog/c/func/) — 39 поз., от 790 ₽
+- [Прочее](https://chinasportshow.ru/catalog/c/other/) — 504 поз., от 1 380 ₽
 
 ### Фабрики
 - [Shuyoute (SYT)](https://chinasportshow.ru/catalog/f/A/): Шаньдун · коммерческое кардио, грузоблочные, свободный вес, пилатес (858 поз.)
@@ -55,6 +55,7 @@
 - [Yingte](https://chinasportshow.ru/catalog/f/YINGTE/): теннисные столы (11 поз.)
 - [Enkin](https://chinasportshow.ru/catalog/f/ENKIN/): Нинбо · спин-байки (7 поз.)
 - [Yozoe](https://chinasportshow.ru/catalog/f/I/) — премиум: Гуандун · пилатес и йога — оборудование студий (33 поз.)
+- [SHUA](https://chinasportshow.ru/catalog/f/SHUA/) — премиум: Коммерческое кардио, силовые тренажёры, свободные веса и покрытия (198 поз.)
 
 ## Полезные страницы
 - [Блог: тренды фитнес-индустрии, выбор оборудования, экономика клуба](https://chinasportshow.ru/blog/)
