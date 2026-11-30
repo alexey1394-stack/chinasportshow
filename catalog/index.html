@@ -482,7 +482,7 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
   $('fltBtn').addEventListener('click', function () { sideOn(true); });
   [$('sideBg'), $('sideX'), $('sideDone')].forEach(function (el) { el.addEventListener('click', function () { sideOn(false); }); });
 
-  fetch('data.json?v=20261128-price28', { cache: 'no-cache' })
+  fetch('data.json?v=4e04e97e2da1', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (d) { D = d; init(); }, function () { $('cnt').textContent = 'Каталог не загрузился — обновите страницу'; });
 
@@ -787,6 +787,17 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
       : {'шт': 'шт.', 'пара': 'пара', 'компл': 'компл.', 'м²': 'м²'};
     return labels[unit] || unit;
   }
+
+  function luhaiInfo(i) {
+    return i.luhai && i.luhai[document.documentElement.lang === 'en' ? 'en' : 'ru'];
+  }
+  function luhaiDetails(i) {
+    var info = luhaiInfo(i);
+    if (!info) return '';
+    return '<p class="note">' + экр(info.description) + '</p><ul class="luhai-variants">' +
+      info.variants.map(function (v) { return '<li>' + экр(v) + '</li>'; }).join('') +
+      '</ul><p class="note lu-photo">' + экр(info.photo) + '</p>';
+  }
   function card(i) {
     var unit = cataloguePriceUnit(i);
     var z = D.zavody.filter(function (z) { return z.code === i.z; })[0];
@@ -797,10 +808,10 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
       (i.cp ? '<div class="cpm">' + (((D.copies || []).filter(function (м) { return м.k === i.cp; })[0] || {}).n || '') + '</div>' : '') +
       '<div class="zc"><b>' + z.name + '</b> · ' + i.art + '</div><div class="nm">' + i.ru + '</div>' +
       (i.en && i.en !== i.ru ? '<div class="en">' + i.en + '</div>' : '') + shuaImageNote(i) +
-      '<div class="dm">' + (i.unit ? (i.dims || '') : (i.dims ? i.dims.replace(/\*/g, ' × ') + ' мм' : '')) + (i.cbm ? ' · ' + String(i.cbm).replace('.', ',') + ' м³' : '') + '</div>' +
+      '<div class="dm">' + (luhaiInfo(i) ? экр(luhaiInfo(i).summary) : '') + (i.unit ? (i.dims || '') : (i.dims ? i.dims.replace(/\*/g, ' × ') + ' мм' : '')) + (i.cbm ? ' · ' + String(i.cbm).replace('.', ',') + ' м³' : '') + '</div>' +
       (i.price
         ? '<div class="pr"><b class="price-value"><small class="price-place">' + (i.retail && i.retail.status === "ориентировочная" ? "Ориентир · " : "") + catalogueDeliveryText(i) + '</small><span class="price-amount">' + fmt(i.price) + ' ₽</span>' + (unit ? '<small class="price-unit">/ ' + экр(unit) + '</small>' : '') + '</b><span class="rt">' + (shuaOffer(i) ? 'Цена уточняется при заказе' : 'по курсу ЦБ на ' + (i.retail ? i.retail.rate_date : D.rate.date).split('-').reverse().join('.')) + '</span><button class="add' + (sel[i.id] ? ' on' : '') + '" data-add="' + i.id + '">' + (sel[i.id] ? '✓ в подборке' : '+ в подборку') + '</button></div>'
-        : '<div class="pr"><b class="rq">Цена по запросу' + (shuaOffer(i) ? ' / ' + shuaUnit(i) : '') + '</b><span class="rt">посчитаем под ваш объём</span><div class="acts"><button class="ask" data-ask="' + i.id + '">Запросить цену</button><button class="add' + (sel[i.id] ? ' on' : '') + '" data-add="' + i.id + '">' + (sel[i.id] ? '✓ в подборке' : '+ в подборку') + '</button></div></div>') +
+        : '<div class="pr"><b class="rq">Цена по запросу' + (luhaiInfo(i) ? ' / ' + cataloguePriceUnit(i) : shuaOffer(i) ? ' / ' + shuaUnit(i) : '') + '</b><span class="rt">посчитаем под ваш объём</span><div class="acts"><button class="ask" data-ask="' + i.id + '">Запросить цену</button><button class="add' + (sel[i.id] ? ' on' : '') + '" data-add="' + i.id + '">' + (sel[i.id] ? '✓ в подборке' : '+ в подборку') + '</button></div></div>') +
       '</div></div>';
   }
   function draw(reset) {
@@ -1343,10 +1354,10 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
     var m = document.createElement('div'); m.className = 'modal';
     m.innerHTML = '<div class="modal__box"><button class="x" aria-label="Закрыть">×</button>' + (i.nophoto ? '<div class="modal__pic no" style="flex-direction:column;gap:10px;padding:30px;text-align:center"><b class="mono">' + i.art + '</b><span style="color:var(--graphite);font-size:13px">Фото этой позиции уточняем у фабрики — пришлём по запросу вместе с расчётом</span></div>' : галерея(i)) + '<div class="modal__b">' +
       (i.cp ? '<div class="mono" style="color:var(--gold)">' + ((D.copies || []).filter(function (м) { return м.k === i.cp; })[0] || {}).n + '</div>' : '') +
-      '<div class="mono"><b>' + z.name + '</b>' + (z.seg === 'prem' ? '<span class="pm" style="position:static;margin-left:8px">премиум</span>' : '') + '<i>·</i>' + i.art + '</div><h2>' + i.ru + '</h2>' + (i.en && i.en !== i.ru ? '<div style="color:var(--graphite)">' + i.en + '</div>' : '') + shuaImageNote(i) +
-      '<dl class="spec">' + (shuaOffer(i) ? ((i.dims ? '<dt>Габариты</dt><dd>' + экр(i.dims.replace(/\*/g, ' × ')) + '</dd>' : '') + '<dt>Единица продажи</dt><dd>' + shuaUnit(i) + '</dd>') : i.unit ? (i.dims ? '<dt>Варианты</dt><dd>' + i.dims + '</dd>' : '') + '<dt>Цена</dt><dd>за ' + (i.unit === 'шт' ? 'штуку' : i.unit === 'кг' ? 'килограмм' : 'квадратный метр') + ', фрахт по массе</dd>' : (i.dims ? '<dt>Габариты</dt><dd>' + i.dims.replace(/\*/g, ' × ') + ' мм</dd>' : '')) + (i.kg ? '<dt>Вес</dt><dd>' + i.kg + ' кг</dd>' : '') +
+      '<div class="mono"><b>' + z.name + '</b>' + (z.seg === 'prem' ? '<span class="pm" style="position:static;margin-left:8px">премиум</span>' : '') + '<i>·</i>' + i.art + '</div><h2>' + i.ru + '</h2>' + (i.en && i.en !== i.ru ? '<div style="color:var(--graphite)">' + i.en + '</div>' : '') + shuaImageNote(i) + luhaiDetails(i) +
+      '<dl class="spec">' + (luhaiInfo(i) ? '<dt>Единица продажи</dt><dd>' + cataloguePriceUnit(i) + '</dd>' : shuaOffer(i) ? ((i.dims ? '<dt>Габариты</dt><dd>' + экр(i.dims.replace(/\*/g, ' × ')) + '</dd>' : '') + '<dt>Единица продажи</dt><dd>' + shuaUnit(i) + '</dd>') : i.unit ? (i.dims ? '<dt>Варианты</dt><dd>' + i.dims + '</dd>' : '') + '<dt>Цена</dt><dd>за ' + (i.unit === 'шт' ? 'штуку' : i.unit === 'кг' ? 'килограмм' : 'квадратный метр') + ', фрахт по массе</dd>' : (i.dims ? '<dt>Габариты</dt><dd>' + i.dims.replace(/\*/g, ' × ') + ' мм</dd>' : '')) + (i.kg ? '<dt>Вес</dt><dd>' + i.kg + ' кг</dd>' : '') +
       (i.cbm ? '<dt>Объём</dt><dd>' + String(i.cbm).replace('.', ',') + ' м³' + (i.est ? ' <span style="color:var(--graphite)">(оценка по габаритам)</span>' : '') + '</dd>' : '') + '</dl>' +
-      (!i.price ? '<div class="big" style="font-size:1.6rem">Цена по запросу' + (shuaOffer(i) ? ' / ' + shuaUnit(i) : '') + '<small>' + (shuaOffer(i) ? 'С НДС 22 %, с доставкой до нашего склада во Владимире. Цену уточним под ваш заказ.' : 'посчитаем в Москве с НДС под ваш объём и ваш контейнер — по каталогу фабрики') + '</small></div>' +
+      (!i.price ? '<div class="big" style="font-size:1.6rem">Цена по запросу' + (luhaiInfo(i) ? ' / ' + cataloguePriceUnit(i) : shuaOffer(i) ? ' / ' + shuaUnit(i) : '') + '<small>' + (luhaiInfo(i) ? '' : shuaOffer(i) ? 'С НДС 22 %, с доставкой до нашего склада во Владимире. Цену уточним под ваш заказ.' : 'посчитаем в Москве с НДС под ваш объём и ваш контейнер — по каталогу фабрики') + '</small></div>' +
         '<button class="btn" data-ask="' + i.id + '">Запросить цену</button> ' + (unlocked ? '<button class="btn gh" data-add="' + i.id + '">' + (sel[i.id] ? '✓ В подборке' : '+ В подборку') + '</button>' : '') :
       unlocked ? (shuaOffer(i) ? '<div class="mono">Расчётная цена</div><div class="big">' + fmt(i.price) + ' ₽ / ' + shuaUnit(i) + '<small>С НДС 22 %, с доставкой до нашего склада во Владимире. Расчёт от ' + i.retail.calculated_on.split('-').reverse().join('.') + '. Цена уточняется при заказе.</small></div>' : i.retail ? ((i.retail && i.retail.status === "ориентировочная") ? "<div class=\"mono\">Ориентировочная цена</div>" : "") + '<div class="big">' + fmt(i.price) + ' ₽ / шт.<small>С НДС 22 %, с доставкой до нашего склада во Владимире · по курсу ЦБ на ' + i.retail.rate_date.split('-').reverse().join('.') + ((i.retail && i.retail.status === "ориентировочная") ? "." + " Расчёт от " + i.retail.calculated_on.split('-').reverse().join('.') + "." + " Точную цену уточним в КП." + (i.retail.packing === 'предварительная' ? " Объём упаковки рассчитан предварительно." : " Вес нетто уточняется.") : '') + '</small></div>' : '<div class="big">' + fmt(i.price) + ' ₽' + (i.unit ? ' / ' + i.unit : '') + '<small>в Москве, с НДС 22 %, без брокера и сборки · по курсу ЦБ на ' + D.rate.date.split('-').reverse().join('.') + ': USD ' + String(D.rate.usd).replace('.', ',') + ', CNY ' + String(D.rate.cny).replace('.', ',') + ' (с запасом)</small></div>' +
       (shuaOffer(i) || retail28(i) ? '' : '<div class="brk"><span>Цена фабрики, EXW</span><b>' + (i.brk.exw ? знак(i.brk.exw, i.brk.cur) + '<i style="color:var(--graphite);font-weight:400;font-style:normal"> · ' + fmt(i.brk.inv) + ' ₽</i>' : fmt(i.brk.inv) + ' ₽') + '</b><span>В нашей цене</span><b>доставка до Москвы</b><span></span><b>таможенное оформление</b><span></span><b>НДС 22 %</b><span>Считаем отдельно</span><b>брокер, сборка, доставка по адресу</b></div>' +
