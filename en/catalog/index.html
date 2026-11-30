@@ -776,7 +776,7 @@ var PHOTO = {url:'https://functions.yandexcloud.net/d4eba59mt1dj9nb3tbm7'};
   function catalogueDeliveryText(item) {
     var code = item.retail && item.retail.delivery;
     var english = document.documentElement.lang === 'en';
-    if (code === 'warehouse_vladimir') return english ? 'to our warehouse in Vladimir' : 'до склада во Владимире';
+    if (code === 'warehouse_vladimir') return english ? 'For customers in Moscow · collection at our Vladimir warehouse' : 'Для клиентов из Москвы · получение на складе во Владимире';
     if (code === 'warehouse_moscow') return english ? 'to our warehouse in Moscow' : 'до склада в Москве';
     return english ? 'Delivery terms to be confirmed' : 'Условия доставки уточняются';
   }
